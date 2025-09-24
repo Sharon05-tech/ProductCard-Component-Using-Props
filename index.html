@@ -1,0 +1,105 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+import React from "react";
+import ProductCard from "./ProductCard";
+
+const App = () => {
+  // Example product data
+  const products = [
+    { name: "Wireless Headphones", price: 99.99, stock: "In Stock" },
+    { name: "Smart Watch", price: 149.99, stock: "Out of Stock" },
+    { name: "Portable Speaker", price: 59.99, stock: "In Stock" },
+  ];
+
+  return (
+    <div style={styles.container}>
+      {products.map((product, index) => (
+        <ProductCard
+          key={index}
+          name={product.name}
+          price={product.price}
+          stock={product.stock}
+        />
+      ))}
+    </div>
+  );
+};
+
+const styles = {
+  container: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "20px",
+    marginTop: "50px",
+  },
+};
+
+export default App;
+import React from "react";
+
+// Reusable ProductCard component using props
+const ProductCard = ({ name, price, stock }) => {
+  return (
+    <div style={styles.card}>
+      <h2 style={styles.name}>{name}</h2>
+      <p style={styles.price}>Price: ${price}</p>
+      <p style={styles.stock}>Stock Status: {stock}</p>
+      <button style={styles.button}>Buy Now</button>
+    </div>
+  );
+};
+
+// Simple inline styles
+const styles = {
+  card: {
+    border: "1px solid #ddd",
+    borderRadius: "10px",
+    padding: "20px",
+    width: "220px",
+    textAlign: "center",
+    boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
+  },
+  name: {
+    fontSize: "1.2rem",
+    marginBottom: "10px",
+  },
+  price: {
+    color: "#333",
+    marginBottom: "5px",
+  },
+  stock: {
+    color: "#007bff",
+    marginBottom: "15px",
+  },
+  button: {
+    padding: "8px 16px",
+    backgroundColor: "#28a745",
+    color: "white",
+    border: "none",
+    borderRadius: "5px",
+    cursor: "pointer",
+  },
+};
+
+export default ProductCard;
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProductCard Using Props</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+
